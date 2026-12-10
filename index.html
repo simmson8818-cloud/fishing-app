@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b3b5c">
+<title>낚시 물때</title>
+<style>
+  :root {
+    --bg: #f3f6f9; --card: #fff; --text: #14232f; --sub: #5d7080; --line: #e1e8ee;
+    --high: #0a6cc4; --low: #c2571a; --accent: #0b3b5c; --chip: #e7f0f8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0d1820; --card: #15242f; --text: #e8eff5; --sub: #93a8b8; --line: #243644;
+            --high: #5db3ff; --low: #ff9a5c; --accent: #0b3b5c; --chip: #1d3345; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    padding-bottom: env(safe-area-inset-bottom); }
+  header { background: var(--accent); color: #fff; padding: calc(14px + env(safe-area-inset-top)) 16px 14px;
+    position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  header h1 { margin: 0; font-size: 18px; }
+  header small { opacity: .8; font-size: 12px; }
+  select { font: inherit; padding: 6px 10px; border-radius: 8px; border: 0; background: rgba(255,255,255,.18); color: #fff; }
+  select option { color: #000; }
+  main { max-width: 560px; margin: 0 auto; padding: 12px; display: grid; gap: 12px; }
+  .day { background: var(--card); border-radius: 14px; padding: 14px; border: 1px solid var(--line); }
+  .day.today { border-color: var(--high); box-shadow: 0 0 0 1px var(--high) inset; }
+  .day-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; gap: 8px; flex-wrap: wrap; }
+  .date { font-weight: 700; font-size: 16px; }
+  .date span { color: var(--sub); font-weight: 400; font-size: 13px; margin-left: 6px; }
+  .badge { background: var(--chip); border-radius: 999px; padding: 4px 10px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .badge em { font-style: normal; color: var(--sub); font-weight: 400; margin-left: 4px; }
+  .row { display: grid; grid-template-columns: 70px 1fr auto; align-items: center; gap: 8px;
+    padding: 10px 0; border-top: 1px solid var(--line); }
+  .row:first-of-type { border-top: 0; }
+  .kind { font-weight: 700; font-size: 14px; }
+  .high .kind { color: var(--high); } .low .kind { color: var(--low); }
+  .time { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .h { color: var(--sub); font-variant-numeric: tabular-nums; }
+  .past { opacity: .45; }
+  .next { background: var(--chip); border-radius: 10px; padding-left: 8px; padding-right: 8px; margin: 0 -8px; }
+  .empty, .err { text-align: center; color: var(--sub); padding: 40px 16px; line-height: 1.6; }
+  footer { text-align: center; color: var(--sub); font-size: 12px; padding: 8px 16px 24px; }
+</style>
+</head>
+<body>
+<header>
+  <div><h1>🎣 낚시 물때</h1><small id="updated"></small></div>
+  <select id="station" aria-label="지점 선택" hidden></select>
+</header>
+<main id="app"><div class="empty">불러오는 중…</div></main>
+<footer>물때(몇 물)는 음력 날짜로 계산한 참고용 값이며 지역·물때표에 따라 다를 수 있어요.<br>자료: 공공데이터포털 조석예보(고·저조)</footer>
+
+<script>
+// 지점별 물때 기준. 1물이 되는 음력 날짜(양쪽 보름주기). 필요하면 지점별로 조정.
+const MULDDAE_START = { default: 9 };
+
+const WEEK = ["일","월","화","수","목","금","토"];
+const pad = n => String(n).padStart(2, "0");
+
+function kstParts(d = new Date()) {
+  const p = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit",
+    day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(d);
+  const o = Object.fromEntries(p.map(x => [x.type, x.value]));
+  return { date: `${o.year}-${o.month}-${o.day}`, time: `${o.hour === "24" ? "00" : o.hour}:${o.minute}` };
+}
+
+// 음력 일(1~30)
+function lunarDay(dateStr) {
+  const [y, m, d] = dateStr.split("-").map(Number);
+  const noonUtc = new Date(Date.UTC(y, m - 1, d, 3)); // 한국 정오
+  try {
+    const parts = new Intl.DateTimeFormat("en-u-ca-chinese", { timeZone: "Asia/Seoul", day: "numeric", month: "numeric" })
+      .formatToParts(noonUtc);
+    const day = parseInt(parts.find(p => p.type === "day").value, 10);
+    const month = parts.find(p => p.type === "month").value;
+    if (day) return { day, month: parseInt(month, 10) || null, leap: /bis/i.test(month) };
+  } catch (_) {}
+  // 대체 계산 (평균 삭망월)
+  const synodic = 29.530588853;
+  const ref = Date.UTC(2000, 0, 6, 18, 14);
+  const age = (((noonUtc - ref) / 86400000) % synodic + synodic) % synodic;
+  return { day: Math.floor(age) + 1, month: null, leap: false };
+}
+
+function muldae(lunar, startDay) {
+  const n = ((lunar - startDay) % 15 + 15) % 15 + 1;
+  const note = n >= 7 && n <= 9 ? "사리" : (n >= 14 || n <= 1) ? "조금" : "";
+  return { n, note };
+}
+
+function fmtDate(s) {
+  const [y, m, d] = s.split("-").map(Number);
+  const wd = WEEK[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+  return { main: `${m}/${d}(${wd})`, wd };
+}
+
+let DATA = null;
+
+function render(code) {
+  const st = DATA.stations.find(s => s.code === code) || DATA.stations[0];
+  const now = kstParts();
+  const start = MULDDAE_START[st.code] ?? MULDDAE_START.default;
+  const app = document.getElementById("app");
+  let nextMarked = false;
+
+  app.innerHTML = st.days.map(day => {
+    const f = fmtDate(day.date);
+    const ln = lunarDay(day.date);
+    const mu = muldae(ln.day, start);
+    const isToday = day.date === now.date;
+    const rows = day.events.length ? day.events.map(e => {
+      const past = day.date < now.date || (isToday && e.time < now.time);
+      let cls = e.type + (past ? " past" : "");
+      if (!past && !nextMarked && (day.date > now.date || isToday)) { cls += " next"; nextMarked = true; }
+      return `<div class="row ${cls}">
+        <div class="kind">${e.type === "high" ? "▲ 만조" : "▼ 간조"}</div>
+        <div class="time">${e.time}</div>
+        <div class="h">${e.height == null ? "-" : e.height + " cm"}</div></div>`;
+    }).join("") : `<div class="empty" style="padding:12px">데이터 없음</div>`;
+    return `<section class="day ${isToday ? "today" : ""}">
+      <div class="day-head">
+        <div class="date">${f.main}${isToday ? '<span>오늘</span>' : ""}<span>음력 ${ln.day}일</span></div>
+        <div class="badge">${mu.n}물<em>${mu.note}</em></div>
+      </div>${rows}</section>`;
+  }).join("");
+}
+
+async function init() {
+  const app = document.getElementById("app");
+  try {
+    const res = await fetch("data/tide.json?ts=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error(res.status);
+    DATA = await res.json();
+  } catch (e) {
+    app.innerHTML = `<div class="err">물때 데이터를 불러오지 못했어요.<br>Actions 탭에서 "Update tide data" 워크플로를 한 번 실행해 주세요.</div>`;
+    return;
+  }
+  const sel = document.getElementById("station");
+  if (DATA.stations.length > 1) {
+    sel.hidden = false;
+    sel.innerHTML = DATA.stations.map(s => `<option value="${s.code}">${s.name}</option>`).join("");
+    sel.value = localStorage.getItem("station") || DATA.stations[0].code;
+    sel.onchange = () => { try { localStorage.setItem("station", sel.value); } catch (_) {} render(sel.value); };
+  }
+  const name = DATA.stations.length === 1 ? DATA.stations[0].name + " · " : "";
+  const u = kstParts(new Date(DATA.updatedAt));
+  document.getElementById("updated").textContent = `${name}${u.date} ${u.time} 갱신`;
+  render(DATA.stations.length > 1 ? sel.value : DATA.stations[0].code);
+}
+init();
+</script>
+</body>
+</html>
