@@ -1,0 +1,181 @@
+{
+  "updatedAt": "2026-12-10T08:55:35.091Z",
+  "stations": [
+    {
+      "code": "DT_0007",
+      "name": "목포",
+      "days": [
+        {
+          "date": "2026-12-10",
+          "events": [
+            {
+              "time": "02:19",
+              "type": "high",
+              "height": 340
+            },
+            {
+              "time": "07:45",
+              "type": "low",
+              "height": 17
+            },
+            {
+              "time": "15:15",
+              "type": "high",
+              "height": 428
+            },
+            {
+              "time": "20:35",
+              "type": "low",
+              "height": 83
+            }
+          ]
+        },
+        {
+          "date": "2026-12-11",
+          "events": [
+            {
+              "time": "02:53",
+              "type": "high",
+              "height": 341
+            },
+            {
+              "time": "08:18",
+              "type": "low",
+              "height": 17
+            },
+            {
+              "time": "15:47",
+              "type": "high",
+              "height": 423
+            },
+            {
+              "time": "21:08",
+              "type": "low",
+              "height": 84
+            }
+          ]
+        },
+        {
+          "date": "2026-12-12",
+          "events": [
+            {
+              "time": "03:26",
+              "type": "high",
+              "height": 341
+            },
+            {
+              "time": "08:52",
+              "type": "low",
+              "height": 20
+            },
+            {
+              "time": "16:19",
+              "type": "high",
+              "height": 416
+            },
+            {
+              "time": "21:41",
+              "type": "low",
+              "height": 88
+            }
+          ]
+        },
+        {
+          "date": "2026-12-13",
+          "events": [
+            {
+              "time": "04:02",
+              "type": "high",
+              "height": 338
+            },
+            {
+              "time": "09:26",
+              "type": "low",
+              "height": 27
+            },
+            {
+              "time": "16:51",
+              "type": "high",
+              "height": 408
+            },
+            {
+              "time": "22:14",
+              "type": "low",
+              "height": 93
+            }
+          ]
+        },
+        {
+          "date": "2026-12-14",
+          "events": [
+            {
+              "time": "04:39",
+              "type": "high",
+              "height": 333
+            },
+            {
+              "time": "10:02",
+              "type": "low",
+              "height": 38
+            },
+            {
+              "time": "17:23",
+              "type": "high",
+              "height": 398
+            },
+            {
+              "time": "22:50",
+              "type": "low",
+              "height": 98
+            }
+          ]
+        },
+        {
+          "date": "2026-12-15",
+          "events": [
+            {
+              "time": "05:20",
+              "type": "high",
+              "height": 327
+            },
+            {
+              "time": "10:42",
+              "type": "low",
+              "height": 53
+            },
+            {
+              "time": "17:58",
+              "type": "high",
+              "height": 385
+            },
+            {
+              "time": "23:28",
+              "type": "low",
+              "height": 103
+            }
+          ]
+        },
+        {
+          "date": "2026-12-16",
+          "events": [
+            {
+              "time": "06:06",
+              "type": "high",
+              "height": 321
+            },
+            {
+              "time": "11:25",
+              "type": "low",
+              "height": 74
+            },
+            {
+              "time": "18:38",
+              "type": "high",
+              "height": 370
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
