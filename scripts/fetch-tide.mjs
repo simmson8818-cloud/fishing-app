@@ -31,11 +31,31 @@ function kstDates(n) {
   return out;
 }
 
+// 응답 구조가 {response:{header,body}} 이든 {header,body} 이든 처리하고,
+// 그래도 못 찾으면 JSON 안에서 객체 배열을 찾아서 사용
 function findItems(json) {
-  const items = json?.response?.body?.items;
-  if (!items) return [];
-  const it = items.item ?? items;
-  return Array.isArray(it) ? it : it ? [it] : [];
+  const root = json?.response ?? json;
+  const items = root?.body?.items;
+  if (items) {
+    const it = items.item ?? items;
+    const arr = Array.isArray(it) ? it : it && typeof it === "object" ? [it] : [];
+    if (arr.length) return arr;
+  }
+  const found = deepFindArray(json);
+  return found ?? [];
+}
+
+function deepFindArray(v, depth = 0) {
+  if (depth > 6 || v == null || typeof v !== "object") return null;
+  if (Array.isArray(v)) {
+    if (v.length && v.every((x) => x && typeof x === "object" && !Array.isArray(x))) return v;
+    return null;
+  }
+  for (const val of Object.values(v)) {
+    const r = deepFindArray(val, depth + 1);
+    if (r) return r;
+  }
+  return null;
 }
 
 // 날짜시간 -> {date:"YYYY-MM-DD", time:"HH:MM"}
@@ -90,10 +110,12 @@ async function fetchDay(code, ymd) {
       let json;
       try { json = JSON.parse(text); }
       catch { throw new Error(`JSON이 아닌 응답: ${text.slice(0, 300)}`); }
-      const code0 = json?.response?.header?.resultCode;
+      const header = (json?.response ?? json)?.header;
+      const code0 = header?.resultCode;
       if (code0 && code0 !== "00" && code0 !== "0") {
-        throw new Error(`API 오류 ${code0}: ${json.response.header.resultMsg}`);
+        throw new Error(`API 오류 ${code0}: ${header.resultMsg}`);
       }
+      json.__raw = text;
       return json;
     } catch (e) {
       lastErr = e;
@@ -114,7 +136,7 @@ for (const st of stations) {
     const json = await fetchDay(st.code, d);
     const items = findItems(json);
     if (items.length === 0) {
-      console.warn(`[${st.code} ${d}] 응답에 항목이 없습니다.`);
+      console.warn(`[${st.code} ${d}] 응답에 항목이 없습니다. 원본 응답: ${String(json.__raw).slice(0, 800)}`);
       continue;
     }
     for (const item of items) {
