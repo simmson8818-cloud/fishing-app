@@ -1,85 +1,10 @@
 {
-  "updatedAt": "2026-12-18T19:38:05.189Z",
+  "updatedAt": "2026-12-21T19:37:54.265Z",
   "stations": [
     {
       "code": "DT_0007",
       "name": "목포",
       "days": [
-        {
-          "date": "2026-12-19",
-          "events": [
-            {
-              "time": "02:08",
-              "type": "low",
-              "height": 94
-            },
-            {
-              "time": "09:15",
-              "type": "high",
-              "height": 339
-            },
-            {
-              "time": "14:47",
-              "type": "low",
-              "height": 135
-            },
-            {
-              "time": "21:26",
-              "type": "high",
-              "height": 326
-            }
-          ]
-        },
-        {
-          "date": "2026-12-20",
-          "events": [
-            {
-              "time": "03:17",
-              "type": "low",
-              "height": 74
-            },
-            {
-              "time": "10:27",
-              "type": "high",
-              "height": 365
-            },
-            {
-              "time": "16:11",
-              "type": "low",
-              "height": 126
-            },
-            {
-              "time": "22:32",
-              "type": "high",
-              "height": 323
-            }
-          ]
-        },
-        {
-          "date": "2026-12-21",
-          "events": [
-            {
-              "time": "04:20",
-              "type": "low",
-              "height": 45
-            },
-            {
-              "time": "11:35",
-              "type": "high",
-              "height": 397
-            },
-            {
-              "time": "17:18",
-              "type": "low",
-              "height": 104
-            },
-            {
-              "time": "23:35",
-              "type": "high",
-              "height": 328
-            }
-          ]
-        },
         {
           "date": "2026-12-22",
           "events": [
@@ -172,6 +97,81 @@
               "time": "20:38",
               "type": "low",
               "height": 30
+            }
+          ]
+        },
+        {
+          "date": "2026-12-26",
+          "events": [
+            {
+              "time": "03:15",
+              "type": "high",
+              "height": 371
+            },
+            {
+              "time": "08:37",
+              "type": "low",
+              "height": -63
+            },
+            {
+              "time": "16:11",
+              "type": "high",
+              "height": 488
+            },
+            {
+              "time": "21:22",
+              "type": "low",
+              "height": 27
+            }
+          ]
+        },
+        {
+          "date": "2026-12-27",
+          "events": [
+            {
+              "time": "04:06",
+              "type": "high",
+              "height": 377
+            },
+            {
+              "time": "09:23",
+              "type": "low",
+              "height": -52
+            },
+            {
+              "time": "16:57",
+              "type": "high",
+              "height": 478
+            },
+            {
+              "time": "22:06",
+              "type": "low",
+              "height": 29
+            }
+          ]
+        },
+        {
+          "date": "2026-12-28",
+          "events": [
+            {
+              "time": "04:57",
+              "type": "high",
+              "height": 379
+            },
+            {
+              "time": "10:09",
+              "type": "low",
+              "height": -29
+            },
+            {
+              "time": "17:42",
+              "type": "high",
+              "height": 458
+            },
+            {
+              "time": "22:50",
+              "type": "low",
+              "height": 36
             }
           ]
         }
