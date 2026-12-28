@@ -1,60 +1,10 @@
 {
-  "updatedAt": "2026-12-26T19:29:47.019Z",
+  "updatedAt": "2026-12-28T19:42:03.024Z",
   "stations": [
     {
       "code": "DT_0007",
       "name": "목포",
       "days": [
-        {
-          "date": "2026-12-27",
-          "events": [
-            {
-              "time": "04:06",
-              "type": "high",
-              "height": 377
-            },
-            {
-              "time": "09:23",
-              "type": "low",
-              "height": -52
-            },
-            {
-              "time": "16:57",
-              "type": "high",
-              "height": 478
-            },
-            {
-              "time": "22:06",
-              "type": "low",
-              "height": 29
-            }
-          ]
-        },
-        {
-          "date": "2026-12-28",
-          "events": [
-            {
-              "time": "04:57",
-              "type": "high",
-              "height": 379
-            },
-            {
-              "time": "10:09",
-              "type": "low",
-              "height": -29
-            },
-            {
-              "time": "17:42",
-              "type": "high",
-              "height": 458
-            },
-            {
-              "time": "22:50",
-              "type": "low",
-              "height": 36
-            }
-          ]
-        },
         {
           "date": "2026-12-29",
           "events": [
@@ -172,6 +122,56 @@
               "time": "21:50",
               "type": "high",
               "height": 305
+            }
+          ]
+        },
+        {
+          "date": "2027-01-03",
+          "events": [
+            {
+              "time": "03:31",
+              "type": "low",
+              "height": 87
+            },
+            {
+              "time": "11:03",
+              "type": "high",
+              "height": 360
+            },
+            {
+              "time": "16:45",
+              "type": "low",
+              "height": 153
+            },
+            {
+              "time": "22:52",
+              "type": "high",
+              "height": 294
+            }
+          ]
+        },
+        {
+          "date": "2027-01-04",
+          "events": [
+            {
+              "time": "04:34",
+              "type": "low",
+              "height": 78
+            },
+            {
+              "time": "12:08",
+              "type": "high",
+              "height": 374
+            },
+            {
+              "time": "17:47",
+              "type": "low",
+              "height": 137
+            },
+            {
+              "time": "23:50",
+              "type": "high",
+              "height": 296
             }
           ]
         }
