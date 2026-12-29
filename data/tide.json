@@ -1,35 +1,10 @@
 {
-  "updatedAt": "2026-12-28T19:42:03.024Z",
+  "updatedAt": "2026-12-29T19:43:28.582Z",
   "stations": [
     {
       "code": "DT_0007",
       "name": "목포",
       "days": [
-        {
-          "date": "2026-12-29",
-          "events": [
-            {
-              "time": "05:48",
-              "type": "high",
-              "height": 375
-            },
-            {
-              "time": "10:56",
-              "type": "low",
-              "height": 7
-            },
-            {
-              "time": "18:27",
-              "type": "high",
-              "height": 429
-            },
-            {
-              "time": "23:34",
-              "type": "low",
-              "height": 49
-            }
-          ]
-        },
         {
           "date": "2026-12-30",
           "events": [
@@ -172,6 +147,26 @@
               "time": "23:50",
               "type": "high",
               "height": 296
+            }
+          ]
+        },
+        {
+          "date": "2027-01-05",
+          "events": [
+            {
+              "time": "05:28",
+              "type": "low",
+              "height": 65
+            },
+            {
+              "time": "13:01",
+              "type": "high",
+              "height": 388
+            },
+            {
+              "time": "18:35",
+              "type": "low",
+              "height": 118
             }
           ]
         }
